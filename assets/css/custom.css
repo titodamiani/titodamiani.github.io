@@ -300,6 +300,14 @@ a:hover { color: var(--color-primary-700); }
 .seed-totop:hover { color: var(--color-primary-600); border-color: color-mix(in oklab, var(--color-primary-500) 45%, transparent); }
 .dark .seed-totop:hover { color: var(--color-primary-400); }
 @media print { .seed-totop { display: none; } }
+@media (max-width: 900px) {
+  .seed-totop {
+    top: auto;
+    left: auto;
+    right: clamp(0.85rem, 4vw, 1.5rem);
+    bottom: clamp(0.85rem, 4vw, 1.5rem);
+  }
+}
 /* Centre the menu in the band. The brand is hidden and search/theme toggles are
    off, so the nav is the only thing left - keep it in normal flow (an absolutely
    positioned menu would collapse the header to its own padding) and centre it. */
@@ -354,15 +362,14 @@ a:hover { color: var(--color-primary-700); }
 .tl-item[data-kind="visit"] .tl-place { font-size: .8125rem; color: color-mix(in oklab, var(--color-foreground) 60%, transparent); }
 
 @media (max-width: 900px) {
-  /* .tlx-wrap already has a symmetric 1.5rem gutter; .tl adds its own
-     padding-left for the rail, so drop tlx-wrap's left side here (scoped to
-     this block only - Contact reuses .tlx-wrap and stays symmetric) rather
-     than stacking both and pushing the timeline off-centre. */
-  #section-resume-experience .tlx-wrap { padding-left: 0; }
+  /* Keep .tlx-wrap's normal symmetric 1.5rem gutter (same as Contact) so the
+     rail sits inset from the viewport edge - the dots need clearance for
+     their own radius, or they get clipped flush against the edge. .tl adds
+     a smaller padding-left on top of that for the text's indent past the rail. */
   .tl {
     grid-template-columns: 1fr;
     grid-template-rows: none;
-    padding-left: 1.5rem;
+    padding-left: 1rem;
     border-left: 1px solid color-mix(in oklab, var(--color-foreground) 15%, transparent);
   }
   .tl-rail { display: none; }
@@ -372,6 +379,6 @@ a:hover { color: var(--color-primary-700); }
   }
   .tl-item:last-child { padding-bottom: 0; }
   .tl-item::before { display: none; }
-  .tl-item::after { left: -1.5rem; top: .4rem; bottom: auto; }
+  .tl-item::after { left: -1rem; top: .4rem; bottom: auto; }
   .tl-item[data-kind="visit"]::after { top: .45rem; }
 }
