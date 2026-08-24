@@ -202,7 +202,7 @@ a:hover { color: var(--color-primary-700); }
 .seed-cards::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--color-foreground) 20%, transparent); border-radius: 3px; }
 .seed-cards::-webkit-scrollbar-track { background: transparent; }
 .seed-card {
-  flex: 0 0 23rem; scroll-snap-align: start; display: flex; flex-direction: row; align-items: stretch; overflow: hidden;
+  flex: 0 0 17.5rem; scroll-snap-align: start; display: flex; flex-direction: row; align-items: stretch; overflow: hidden;
   border-radius: var(--hb-radius); color: inherit; border: 1px solid color-mix(in oklab, var(--color-foreground) 8%, transparent);
   background: color-mix(in oklab, var(--color-primary-900) 4%, var(--color-background));
   text-decoration: none; transition: border-color .15s, background .15s, transform .15s;
@@ -210,16 +210,13 @@ a:hover { color: var(--color-primary-700); }
 .seed-card:hover { color: inherit; transform: translateY(-2px); border-color: color-mix(in oklab, var(--color-primary-500) 45%, transparent); background: color-mix(in oklab, var(--color-primary-900) 7%, var(--color-background)); }
 .dark .seed-card { background: color-mix(in oklab, var(--color-primary-100) 5%, var(--color-background)); }
 .dark .seed-card:hover { background: color-mix(in oklab, var(--color-primary-100) 9%, var(--color-background)); }
-.seed-card-rail { flex: 0 0 8.5rem; display: flex; align-items: center; justify-content: center; padding: 0.8rem 0.9rem; background: #fff; }
+.seed-card-rail { flex: 0 0 6.75rem; display: flex; align-items: center; justify-content: center; padding: 0.8rem 0.7rem; background: #fff; }
 .seed-card-rail-dbgi { background: #174a00; }
-.seed-card-rail img { display: block; max-width: 6.7rem; max-height: 2.6rem; object-fit: contain; }
-.seed-card-rail img.seed-card-logo-sq { max-width: 5.6rem; max-height: 5.6rem; }
-.seed-card-body { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; padding: 0.7rem 1.9rem 0.7rem 1.15rem; }
+.seed-card-rail img { display: block; max-width: 5.1rem; max-height: 2.3rem; object-fit: contain; }
+.seed-card-rail img.seed-card-logo-sq { max-width: 4.4rem; max-height: 4.4rem; }
+.seed-card-body { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; padding: 0.7rem 1.15rem; }
 .seed-card-name { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .seed-card-desc { font-family: var(--font-serif); font-size: 0.875rem; line-height: 1.4; color: color-mix(in oklab, var(--color-foreground) 68%, transparent); }
-.seed-card-cue { position: absolute; top: 0.6rem; right: 0.75rem; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1; color: color-mix(in oklab, var(--color-foreground) 32%, transparent); transition: color .15s, transform .15s; }
-.seed-card:hover .seed-card-cue { color: var(--color-primary-600); transform: translate(2px, -2px); }
-.dark .seed-card:hover .seed-card-cue { color: var(--color-primary-400); }
 
 /* footer */
 .page-footer { border-top: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent); margin-top: clamp(2.75rem, 4.5vw, 4.25rem); }
