@@ -1,93 +1,36 @@
-{{/* Damiani: Experience — horizontal chronological swimlane. Overrides the
-     stock resume-experience block (which renders a vertical dot-list).
-     Head entries = education/position entries (data type != "visit"), placed
-     by real elapsed time across the rail (0% = first head's start, headMax%
-     = today). Sub-entries hanging below the rail = short research stays
-     (type: visit), placed the same way but run through a left-to-right
-     minimum-gap pass so a ~172px-wide stay box can never overlap its
-     neighbour even when two stays started close together in real time. */}}
+{{/* Damiani: Experience — a single chronological list of entries rendered as
+     one CSS grid. On a laptop the grid lays the entries out left-to-right,
+     one equal-width column each, with main positions above the rail and short
+     research stays (type: visit) below it. Below 900px the same markup
+     collapses to a single column and reads top-to-bottom as a vertical
+     timeline. Spacing is uniform, not date-proportional, so entries can never
+     overlap and there is nothing to position by hand. */}}
 
 {{ $block := .wcBlock }}
 {{ $author := $block.content.username | default "me" }}
 {{ $profile := partial "functions/get_author_profile" $author }}
 
-{{ $all := $profile.experience }}
-{{ $heads := sort (where $all "type" "!=" "visit") "start" }}
-{{ $visits := sort (where $all "type" "visit") "start" }}
+{{ $all := sort $profile.experience "start" }}
 
-{{ if $heads }}
-{{ $rangeStart := (time (index $heads 0).start).Unix }}
-{{ $rangeEnd := now.Unix }}
-{{ $span := float (sub $rangeEnd $rangeStart) }}
-{{/* Heads stop at 88% (not 100%) so a centered label never bleeds off the
-     right edge of the rail; visits stop at 78% so a ~156px-wide, left-
-     aligned stay box never clips it either, at the ~736px-wide rail. */}}
-{{ $headMax := 88.0 }}
-{{ $visitMax := 78.0 }}
-{{/* Minimum left-edge gap (in rail %) between two consecutive stay boxes,
-     derived from the stay box width (156px) against the ~736px-wide rail -
-     this is what actually guarantees no overlap, independent of how close
-     two stays fall in real time. */}}
-{{ $minGap := 22.0 }}
-
-{{ $headPct := slice }}
-{{ range $heads }}
-  {{ $frac := div (float (sub (time .start).Unix $rangeStart)) $span }}
-  {{ $headPct = $headPct | append (mul $frac $headMax) }}
-{{ end }}
-
-{{ $visitPct := slice }}
-{{ $prev := -1000.0 }}
-{{ range $visits }}
-  {{ $frac := div (float (sub (time .start).Unix $rangeStart)) $span }}
-  {{ $raw := mul $frac $visitMax }}
-  {{ $pos := $raw }}
-  {{ if lt $pos (add $prev $minGap) }}{{ $pos = add $prev $minGap }}{{ end }}
-  {{ if gt $pos $visitMax }}{{ $pos = $visitMax }}{{ end }}
-  {{ $visitPct = $visitPct | append $pos }}
-  {{ $prev = $pos }}
-{{ end }}
-
+{{ if $all }}
 <div class="tlx-wrap">
-  <div class="tlx-a">
-    <div class="tlx-a-heads">
-      {{ range $i, $h := $heads }}
-      <div class="tlx-a-head" style="left:{{ printf "%.1f" (index $headPct $i) }}%">
-        <h3 class="tlx-a-role">{{ $h.role }}</h3>
-        <p class="tlx-a-place">
-          {{ if $h.org_url }}<a href="{{ $h.org_url }}" target="_blank" rel="noopener">{{ $h.org }}</a>{{ else }}{{ $h.org }}{{ end }}
-          {{ with $h.location }} ({{ . }}){{ end }}
-        </p>
-      </div>
+  <div class="tl" style="--cols:{{ len $all }}">
+    <div class="tl-rail" aria-hidden="true"></div>
+    {{ range $i, $e := $all }}
+    {{ $visit := eq $e.type "visit" }}
+    <div class="tl-item" data-kind="{{ if $visit }}visit{{ else }}head{{ end }}" style="grid-column:{{ add $i 1 }}">
+      <p class="tl-role">{{ $e.role }}</p>
+      <p class="tl-place">
+        {{ if $e.org_url }}<a href="{{ $e.org_url }}" target="_blank" rel="noopener">{{ $e.org }}</a>{{ else }}{{ $e.org }}{{ end }}
+        {{ with $e.location }} ({{ . }}){{ end }}
+      </p>
+      {{ if $visit }}
+        {{ with $e.duration }}<p class="tl-meta">{{ . }}</p>{{ end }}
+      {{ else }}
+        <p class="tl-meta tl-year">{{ (time $e.start).Format "2006" }}</p>
       {{ end }}
     </div>
-
-    <div class="tlx-a-rail" style="width:{{ printf "%.1f" (add $headMax 5.0) }}%">
-      {{ range $i, $h := $heads }}
-      <span class="tlx-a-dot" style="left:{{ printf "%.1f" (index $headPct $i) }}%"></span>
-      {{ end }}
-    </div>
-
-    <div class="tlx-a-below">
-      {{ range $i, $h := $heads }}
-      <span class="tlx-a-year" style="left:{{ printf "%.1f" (index $headPct $i) }}%">{{ (time $h.start).Format "2006" }}</span>
-      {{ end }}
-
-      {{ range $i, $v := $visits }}
-      {{ $tall := eq (mod $i 2) 1 }}
-      <div class="tlx-a-stay" style="left:{{ printf "%.1f" (index $visitPct $i) }}%;width:172px">
-        <span class="tlx-a-stem" style="height:{{ if $tall }}5.4rem{{ else }}1.9rem{{ end }}"></span>
-        <div class="tlx-a-stay-body" style="padding-top:{{ if $tall }}5.9rem{{ else }}2.4rem{{ end }}">
-          <p class="tlx-a-stay-t">{{ $v.role }}</p>
-          <p class="tlx-a-place">
-            {{ if $v.org_url }}<a href="{{ $v.org_url }}" target="_blank" rel="noopener">{{ $v.org }}</a>{{ else }}{{ $v.org }}{{ end }}
-            {{ with $v.location }} ({{ . }}){{ end }}
-          </p>
-          {{ with $v.duration }}<p class="tlx-a-dur">{{ . }}</p>{{ end }}
-        </div>
-      </div>
-      {{ end }}
-    </div>
+    {{ end }}
   </div>
 </div>
 {{ end }}

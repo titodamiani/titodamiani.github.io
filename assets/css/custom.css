@@ -102,8 +102,10 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
   backdrop-filter: saturate(1.15) blur(8px);
   -webkit-backdrop-filter: saturate(1.15) blur(8px);
 }
+/* taller band - needs the theme's own #id.class specificity to win over `py-3` */
+#site-header.header { padding-block: 1rem; }
 .navbar-brand { display: none; }
-.navbar-nav .nav-link { font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.075em; }
+.navbar-nav .nav-link { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.06em; padding-block: 0.35rem; }
 .navbar-nav .nav-link.active { color: var(--color-primary-600); }
 .dark .navbar-nav .nav-link.active { color: var(--color-primary-400); }
 
@@ -160,8 +162,6 @@ a:hover { color: var(--color-primary-700); }
 /* subsection heading (e.g. "Projects" above the research cards) */
 .seed-subhead { font-family: var(--font-serif); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.012em; margin: 0 0 0.9rem; }
 .seed-subhead-spaced { margin-top: 2.5rem; }
-.seed-timeline-block { width: 100%; margin-top: 2.5rem; }
-.seed-timeline-block .seed-subhead { margin-bottom: 1.75rem; }
 
 /* publications panel */
 .seed-pub-panel {
@@ -226,8 +226,7 @@ a:hover { color: var(--color-primary-700); }
 .page-footer footer { margin-top: 1.75rem !important; }
 
 /* contact */
-.seed-contact { margin: 1.5rem 0 0; max-width: 40rem; }
-.seed-contact-rule { width: 2.25rem; height: 2px; margin: 0 0 1.4rem; background: color-mix(in oklab, var(--color-primary-500) 65%, transparent); }
+.seed-contact { margin: 0.5rem 0 0; max-width: 40rem; }
 .seed-contact p { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 0.6rem; }
 .seed-contact-lead {
   display: inline-block; min-width: 6.25rem; padding-right: 0.75rem; font-family: var(--font-sans); font-size: 0.75rem;
@@ -263,43 +262,78 @@ a:hover { color: var(--color-primary-700); }
 .seed-totop:hover { color: var(--color-primary-600); border-color: color-mix(in oklab, var(--color-primary-500) 45%, transparent); }
 .dark .seed-totop:hover { color: var(--color-primary-400); }
 @media print { .seed-totop { display: none; } }
+/* Centre the menu in the band. The brand is hidden and search/theme toggles are
+   off, so the nav is the only thing left - keep it in normal flow (an absolutely
+   positioned menu would collapse the header to its own padding) and centre it. */
 @media (min-width: 56.25rem) {
-  .navbar { position: relative; }
-  .navbar #nav-menu { position: absolute !important; left: 50%; transform: translateX(-50%); margin: 0 !important; }
-  .navbar .theme-toggle { margin-left: auto; }
+  .navbar { justify-content: center !important; }
+  .navbar #nav-menu { margin: 0 !important; }
 }
 
-/* ── experience swimlane timeline ─────────────────────────────────────── */
-/* Heads, dots, year labels and visit stays are all positioned by the same
-   time-proportional left:X% the template computes - one shared coordinate
-   system, so nothing can drift out of alignment with anything else. */
+/* ── experience timeline ──────────────────────────────────────────────────
+   One grid, two arrangements. Desktop: one equal-width column per entry,
+   main positions on row 1, the rail on row 2, research stays on row 3 -
+   so entries can never overlap, whatever the data. Below 900px the same
+   markup collapses to one column and reads as a vertical timeline. */
 .tlx-wrap { width: 100%; max-width: 784px; margin: 0 auto; padding: 0 1.5rem; }
-.tlx-a { position: relative; }
-.tlx-a-heads { position: relative; min-height: 4.75rem; }
-.tlx-a-head { position: absolute; bottom: 0; transform: translateX(-50%); max-width: 12rem; text-align: center; padding: 0 .4rem; }
-.tlx-a-role { font-family: var(--font-serif); font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; color: var(--color-foreground); margin: 0 0 .1rem; }
-.tlx-a-place { font-family: var(--font-sans); font-size: .875rem; color: color-mix(in oklab, var(--color-foreground) 70%, transparent); margin: 0; }
-.tlx-a-place a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-foreground) 30%, transparent); text-underline-offset: 3px; }
-.tlx-a-place a:hover { color: var(--color-primary-500); text-decoration-color: currentColor; }
-.tlx-a-dur { font-family: var(--font-sans); font-size: .875rem; color: color-mix(in oklab, var(--color-foreground) 45%, transparent); margin: .15rem 0 0; }
-.tlx-a-rail { position: relative; height: 1px; margin-top: .5rem; background: color-mix(in oklab, var(--color-foreground) 15%, transparent); }
-.tlx-a-dot { position: absolute; top: -5px; width: 11px; height: 11px; border-radius: 999px; background: var(--color-primary-500); box-shadow: 0 0 0 4px var(--color-background); }
-.tlx-a-below { position: relative; min-height: 13rem; margin-top: .75rem; }
-.tlx-a-year { position: absolute; top: .7rem; left: 0; font: 600 .75rem/1 var(--font-sans); letter-spacing: .1em; color: var(--color-primary-500); }
-.tlx-a-stay { position: absolute; top: 0; width: 156px; }
-.tlx-a-stem { position: absolute; top: 0; left: 0; width: 1px; background: color-mix(in oklab, var(--color-foreground) 20%, transparent); }
-.tlx-a-stay-body { padding-left: 0; }
-.tlx-a-stay-t { font-family: var(--font-sans); font-size: .875rem; font-weight: 600; color: color-mix(in oklab, var(--color-foreground) 45%, transparent); margin: 0 0 .2rem; }
-.tlx-a-stay-body .tlx-a-place { color: color-mix(in oklab, var(--color-foreground) 60%, transparent); }
-.tlx-a-stay-body .tlx-a-dur { font-size: .8125rem; }
+
+.tl {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  grid-template-rows: auto 1px auto;
+  column-gap: .5rem;
+}
+.tl-rail { grid-row: 2; grid-column: 1 / -1; background: color-mix(in oklab, var(--color-foreground) 15%, transparent); }
+
+.tl-item { position: relative; text-align: center; padding: 0 .25rem; }
+.tl-item[data-kind="head"] { grid-row: 1; align-self: end; padding-bottom: 1.6rem; }
+.tl-item[data-kind="visit"] { grid-row: 3; align-self: start; padding-top: 1.6rem; }
+
+/* stem: 1px connector from the text block down/up to the rail */
+.tl-item::before {
+  content: ""; position: absolute; left: 50%; width: 1px; height: 1.15rem;
+  background: color-mix(in oklab, var(--color-foreground) 28%, transparent);
+}
+.tl-item[data-kind="head"]::before { bottom: 0; }
+.tl-item[data-kind="visit"]::before { top: 0; }
+
+/* dot: sits centred on the rail */
+.tl-item::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  border-radius: 999px; background: var(--color-primary-500);
+}
+.tl-item[data-kind="head"]::after { bottom: -5px; width: 11px; height: 11px; box-shadow: 0 0 0 4px var(--color-background); }
+.tl-item[data-kind="visit"]::after { top: -4px; width: 7px; height: 7px; background: color-mix(in oklab, var(--color-foreground) 35%, transparent); box-shadow: 0 0 0 4px var(--color-background); }
+
+.tl-role { font-family: var(--font-serif); font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; color: var(--color-foreground); margin: 0 0 .15rem; }
+.tl-place { font-family: var(--font-sans); font-size: .875rem; line-height: 1.35; color: color-mix(in oklab, var(--color-foreground) 70%, transparent); margin: 0; }
+.tl-place a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-foreground) 30%, transparent); text-underline-offset: 3px; }
+.tl-place a:hover { color: var(--color-primary-500); text-decoration-color: currentColor; }
+.tl-meta { font-family: var(--font-sans); font-size: .8125rem; color: color-mix(in oklab, var(--color-foreground) 45%, transparent); margin: .2rem 0 0; }
+.tl-year { font-weight: 600; letter-spacing: .1em; color: var(--color-primary-500); }
+
+.tl-item[data-kind="visit"] .tl-role { font-family: var(--font-sans); font-size: .875rem; font-weight: 600; color: color-mix(in oklab, var(--color-foreground) 45%, transparent); }
+.tl-item[data-kind="visit"] .tl-place { font-size: .8125rem; color: color-mix(in oklab, var(--color-foreground) 60%, transparent); }
+
 @media (max-width: 900px) {
-  .tlx-a-heads { min-height: 0; }
-  .tlx-a-head { position: static; transform: none; max-width: none; text-align: left; padding: 0; margin-bottom: 1rem; }
-  .tlx-a-rail { display: none; }
-  .tlx-a-below { min-height: 0; margin-top: 0; padding: 1rem 0 2rem; }
-  .tlx-a-year { position: static; display: block; margin: 2rem 0 1rem; }
-  .tlx-a-year:first-child { margin-top: 0; }
-  .tlx-a-stay { position: static; width: auto !important; margin-bottom: 1.25rem; }
-  .tlx-a-stem { display: none; }
-  .tlx-a-stay-body { padding: 0 0 0 1rem !important; border-left: 1px solid color-mix(in oklab, var(--color-foreground) 15%, transparent); }
+  /* .tlx-wrap already has a symmetric 1.5rem gutter; .tl adds its own
+     padding-left for the rail, so drop tlx-wrap's left side here (scoped to
+     this block only - Contact reuses .tlx-wrap and stays symmetric) rather
+     than stacking both and pushing the timeline off-centre. */
+  #section-resume-experience .tlx-wrap { padding-left: 0; }
+  .tl {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in oklab, var(--color-foreground) 15%, transparent);
+  }
+  .tl-rail { display: none; }
+  .tl-item {
+    grid-row: auto !important; grid-column: auto !important;
+    text-align: left; padding: 0 0 1.75rem;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { display: none; }
+  .tl-item::after { left: -1.5rem; top: .4rem; bottom: auto; }
+  .tl-item[data-kind="visit"]::after { top: .45rem; }
 }

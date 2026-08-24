@@ -8,7 +8,9 @@ date: "2024-01-01"
 publication_types: ["article-journal"]
 publication: "Nature Protocols"
 doi: "10.1038/s41596-024-00996-y"
-citation_count: 157
+doi_versions:
+  - "10.26434/chemrxiv-2023-98n6q-v2" # ChemRxiv
+citation_count: 170
 featured: true
 cms_exclude: true
 ---

@@ -8,7 +8,9 @@ date: "2025-06-01"
 publication_types: ["article-journal"]
 publication: "The Plant Journal"
 doi: "10.1111/tpj.70086"
-citation_count: 6
+doi_versions:
+  - "10.1101/2024.12.10.627739" # bioRxiv
+citation_count: 4
 featured: true
 cms_exclude: true
 ---

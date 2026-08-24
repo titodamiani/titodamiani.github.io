@@ -11,10 +11,18 @@
 {{ $pubs = where $pubs "Params.featured" true }}
 {{ $pubs = sort $pubs "Date" "desc" }}
 
-{{/* Live citation counts, batched in a single OpenAlex request by DOI. */}}
+{{/* Live citation counts, batched in a single OpenAlex request by DOI.
+     A paper's citations are split across the records OpenAlex keeps for each
+     version of it (journal article, bioRxiv/ChemRxiv preprint, ...), so each
+     publication may list extra version DOIs in `doi_versions` and we sum the
+     counts across all of them - this is what Google Scholar does when it
+     merges clusters, and it closes most of the gap with Scholar's numbers. */}}
 {{ $liveCounts := dict }}
 {{ $dois := slice }}
-{{ range $pubs }}{{ with .Params.doi }}{{ $dois = $dois | append . }}{{ end }}{{ end }}
+{{ range $pubs }}
+  {{ with .Params.doi }}{{ $dois = $dois | append . }}{{ end }}
+  {{ range .Params.doi_versions }}{{ $dois = $dois | append . }}{{ end }}
+{{ end }}
 {{ if $dois }}
   {{ $filter := delimit $dois "|" | urlquery }}
   {{ $api := printf "https://api.openalex.org/works?filter=doi:%s&select=doi,cited_by_count" $filter }}
@@ -55,8 +63,14 @@
           {{ $doi := .Params.doi }}
           {{ $cites := "" }}
           {{ if $doi }}
-            {{ $live := index $liveCounts (lower $doi) }}
-            {{ $cites = $live | default .Params.citation_count }}
+            {{ $keys := slice $doi }}
+            {{ with .Params.doi_versions }}{{ $keys = $keys | append . }}{{ end }}
+            {{ $sum := 0 }}
+            {{ $hit := false }}
+            {{ range $keys }}
+              {{ with index $liveCounts (lower .) }}{{ $sum = add $sum (int .) }}{{ $hit = true }}{{ end }}
+            {{ end }}
+            {{ $cites = cond $hit $sum .Params.citation_count }}
           {{ else }}
             {{ $cites = .Params.citation_count }}
           {{ end }}
