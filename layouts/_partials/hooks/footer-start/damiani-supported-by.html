@@ -11,7 +11,7 @@
     {{ range . }}
     {{ $logo := resources.Get (printf "media/%s" .logo) }}
     {{ if $logo }}
-    <span class="seed-supporters-logo{{ if .square }} is-square{{ end }}"><img src="{{ $logo.RelPermalink }}" alt="{{ .name }}" loading="lazy"></span>
+    <span class="seed-supporters-logo"><img src="{{ $logo.RelPermalink }}" alt="{{ .name }}" loading="lazy"></span>
     {{ end }}
     {{ end }}
   </div>
