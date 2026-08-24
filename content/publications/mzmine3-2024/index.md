@@ -1,0 +1,14 @@
+---
+title: "Reproducible mass spectrometry data processing and compound annotation in MZmine 3"
+authors:
+  - Tito Damiani
+  - 17 co-authors
+  - Tomáš Pluskal
+date: "2024-01-01"
+publication_types: ["article-journal"]
+publication: "Nature Protocols"
+doi: "10.1038/s41596-024-00996-y"
+citation_count: 157
+featured: true
+cms_exclude: true
+---

@@ -1,0 +1,49 @@
+{{/* Damiani: Contact — address/socials pulled from the author profile;
+     email is rendered via a placeholder element with split data-* attributes,
+     assembled into a real mailto: link client-side (see hooks/body-end) so
+     it's never present as plain text or an href in the static HTML. */}}
+
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $author := $block.content.username | default "me" }}
+{{ $profile := partial "functions/get_author_profile" $author }}
+
+<div class="tlx-wrap">
+  <h2 class="mb-4 text-3xl font-bold text-gray-900 dark:text-white">{{ $block.content.title | default "Contact" }}</h2>
+  {{ with $block.content.text }}
+  <p class="mb-6 text-gray-700 dark:text-gray-300">{{ . }}</p>
+  {{ end }}
+
+  <div class="seed-contact">
+    <div class="seed-contact-rule"></div>
+    {{ with $block.content.email_user }}
+    <p><span class="seed-contact-lead">Email</span><span data-email-u="{{ . }}" data-email-d="{{ $block.content.email_domain }}"></span></p>
+    {{ end }}
+    {{ with $block.content.address }}
+    <p><span class="seed-contact-lead">Address</span>{{ . | $page.RenderString }}</p>
+    {{ end }}
+
+    {{ if $profile.links }}
+    <div class="seed-contact-social">
+      <span class="seed-contact-lead">Social</span>
+      <ul class="network-icon dark:text-zinc-100">
+        {{ range $profile.links }}
+        {{ $link := .url | default .link }}
+        {{ $scheme := (urls.Parse $link).Scheme }}
+        {{ $target := "" }}
+        {{ if not $scheme }}
+          {{ $link = (.url | default .link) | relLangURL }}
+        {{ else if in (slice "http" "https") $scheme }}
+          {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+        {{ end }}
+        <li>
+          <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ .icon }}">
+            {{ partial "functions/get_icon" (dict "name" .icon "attributes" "style=\"height: 1.5rem;\"") }}
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </div>
+</div>

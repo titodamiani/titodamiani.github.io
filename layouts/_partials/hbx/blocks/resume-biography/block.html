@@ -84,13 +84,20 @@
     <div class="text-lg font-normal text-gray-600 dark:text-gray-400 -mt-1 mb-2">({{ . }})</div>
   {{- end -}}
 
-  {{ with $profile.role }}<h3 class="font-semibold mb-2">{{ . | markdownify | emojify }}</h3>{{ end }}
+  {{ $affiliation := index $profile.affiliations 0 }}
+  {{ if and $profile.role $affiliation }}
+  <h3 class="font-semibold mb-2">{{ $profile.role | markdownify | emojify }} - <a href="{{ $affiliation.url }}" target="_blank" rel="noopener" class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-blue-300 hover:underline transition-colors duration-200">{{ $affiliation.name }}</a></h3>
+  {{ else if $profile.role }}
+  <h3 class="font-semibold mb-2">{{ $profile.role | markdownify | emojify }}</h3>
+  {{ end }}
 
-  {{ range $profile.affiliations }}
-  <div class="mb-4">
-    {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener" class="text-lg font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition-colors duration-200">{{ end }}
-    <div class="text-lg font-medium {{ if .url }}text-blue-600 dark:text-blue-400{{ else }}text-gray-700 dark:text-gray-300{{ end }}">{{ .name }}</div>
-    {{ if .url }}</a>{{ end }}
+  {{ $bio_content := $block.content.text | default $profile.bio }}
+  {{ $bio_content = $bio_content | emojify | $page.RenderString }}
+  {{ with $bio_content }}
+  <div class="pt-6 d-flex justify-content-center prose prose-slate lg:prose-xl dark:prose-invert">
+    <div class="bio-text" {{ with $block.design.biography.style }}{{ (printf "style=\"%s\"" .) | safe.HTMLAttr }}{{end}}>
+      {{ . }}
+    </div>
   </div>
   {{ end }}
 
@@ -114,15 +121,6 @@
     </li>
     {{ end }}
   </ul>
-  {{ end }}
-
-  {{ $bio_content := ($block.content.text | emojify | $page.RenderString) | default $profile.bio }}
-  {{ with $bio_content }}
-  <div class="pt-6 d-flex justify-content-center prose prose-slate lg:prose-xl dark:prose-invert">
-    <div class="bio-text" {{ with $block.design.biography.style }}{{ (printf "style=\"%s\"" .) | safe.HTMLAttr }}{{end}}>
-      {{ . }}
-    </div>
-  </div>
   {{ end }}
 
   {{/* Button moved below bio - centered with more spacing */}}

@@ -13,9 +13,10 @@ postnominals:
   - MIEEE
 status:
   icon: ""
-role: Scientist
+role: Senior Scientist
 bio: |
-  Passionate about Natural Products (Bio)Chemistry and Open Science 
+  Passionate about natural products chemistry.\
+  Committed to open science.
 
 affiliations:
   - name: Pluskal Lab
@@ -26,8 +27,6 @@ links:
     url: https://bsky.app/profile/titodamiani.bsky.social
   - icon: brands/github
     url: https://github.com/titodamiani
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/in/tito-damiani-42088911b/
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=titodamiani
   - icon: academicons/orcid
@@ -38,69 +37,55 @@ interests:
   - Omics techniques
   - Open Science
 
-# education:
-#   - degree: PhD Food Chemistry
-#     institution: University of Parma (Italy)
-#     data: 2017-11-01
-#     # start: 2017-11-01
-#     # end: 2021-04-03
-#     summary: |
-#       Thesis on scaling laws for neural language models. Published 5 papers in NeurIPS and ICML.
-#   - degree: MS Food Chemistry
-#     institution: University of Parma (Italy)
-#     start: 2013-09-01
-#     end: 2015-05-31
-#   - degree: BS Computer Science
-#     institution: MIT
-#     start: 2009-09-01
-#     end: 2013-05-31
-
+# Unified education/experience timeline, chronological ascending (oldest first) -
+# consumed by the custom resume-experience swimlane partial, not the stock block.
+# type: education | position | visit. `visit` entries are short research stays
+# that render as sub-entries hanging below the main rail.
+# NOTE: PhD `start` is an estimate (no start date on file) - inferred as the day
+# after the M.Sc. completion date. Everything else is exact, from the CV.
 experience:
-  - role: Senior AI Research Scientist
-    org: Meta AI
-    start: 2020-01-01
-    summary: |
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
-  - role: AI Research Intern
-    org: OpenAI
-    start: 2019-06-01
-    end: 2019-12-31
-    summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
-
-skills:
-  - name: Technical Skills
-    items:
-      - label: Python
-        level: 5
-      - label: Machine Learning
-        level: 5
-      - label: Cloud Computing
-        level: 4
-  - name: Research & Communication
-    items:
-      - label: Academic Writing
-        level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
-        level: 4
-
-languages:
-  - name: English
-    level: 5
-    label: Native
-  - name: Spanish
-    level: 4
-    label: Fluent
-
-awards:
-  - title: Best Paper Award
-    awarder: NeurIPS
-    date: "2022-12-01"
-    summary: Awarded for groundbreaking work on efficient training of large models.
-    icon: hero/trophy
+  - type: education
+    role: Ph.D.
+    org: UniPR
+    org_url: https://www.unipr.it/en
+    location: Italy
+    start: 2017-07-22
+    end: 2021-03-04
+  - type: visit
+    role: Research stay
+    org: CRA-W
+    org_url: https://www.cra.wallonie.be/en
+    location: Belgium
+    start: 2018-06-01
+    end: 2018-09-30
+    duration: 4 months
+  - type: visit
+    role: Research stay
+    org: Waters Corporation
+    org_url: https://www.waters.com
+    location: UK
+    start: 2019-09-01
+    end: 2020-05-31
+    duration: 9 months
+  - type: position
+    role: Postdoctoral Fellow
+    org: IOCB Prague
+    org_url: https://www.uochb.cz/en
+    location: Czechia
+    start: 2020-11-13
+    end: 2025-04-30
+  - type: visit
+    role: Research stay
+    org: Dorrestein Lab
+    org_url: https://dorresteinlab.ucsd.edu/
+    location: US
+    start: 2024-02-01
+    end: 2024-05-31
+    duration: 4 months
+  - type: position
+    role: Senior Scientist
+    org: IOCB Prague
+    org_url: https://www.uochb.cz/en
+    location: Czechia
+    start: 2025-05-01
+    end: null

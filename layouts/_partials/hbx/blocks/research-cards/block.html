@@ -1,0 +1,37 @@
+{{/* Damiani: Research — prose intro + a horizontal strip of project cards.
+     Card data is a small front-matter list (content/_index.md); logos are
+     project assets under assets/media/. A missing logo file degrades
+     gracefully (name still renders, just without an image). */}}
+
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+<div class="tlx-wrap">
+  <h2 class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">{{ $block.content.title | default "Research" }}</h2>
+  {{ with $block.content.text }}
+  <div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-prose">{{ . | markdownify }}</div>
+  {{ end }}
+
+  {{ with $block.content.items }}
+  <h3 class="seed-subhead seed-subhead-spaced">{{ $block.content.subheading | default "Projects" }}</h3>
+  <div class="seed-cards">
+    {{ range . }}
+    {{ $logo := "" }}
+    {{ with .logo }}{{ $logo = resources.Get (printf "media/%s" .) }}{{ end }}
+    <a class="seed-card" href="{{ .url }}" target="_blank" rel="noopener">
+      <span class="seed-card-rail{{ if eq .logo_bg "dark" }} seed-card-rail-dbgi{{ end }}">
+        {{ if $logo }}
+        <img src="{{ $logo.RelPermalink }}" alt="{{ .name }}"{{ if .square }} class="seed-card-logo-sq"{{ end }}>
+        {{ else }}
+        <span class="seed-card-name">{{ .name }}</span>
+        {{ end }}
+      </span>
+      <span class="seed-card-body">
+        <span class="seed-card-desc">{{ .description }}</span>
+        <span class="seed-card-cue">&#8599;</span>
+      </span>
+    </a>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>

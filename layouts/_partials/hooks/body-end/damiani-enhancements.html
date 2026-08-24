@@ -1,0 +1,49 @@
+{{/* Homepage progressive enhancement: scrollspy nav highlighting, back-to-top pill,
+     and client-side email de-obfuscation (kept out of the static HTML to deter
+     simple regex/harvester bots - see design/README.md precedent "Remove email
+     to avoid spam"). Loaded via the theme's body-end hook, no template overrides. */}}
+
+{{ if .IsHome }}
+<button id="damiani-to-top" type="button" aria-label="Back to top" class="seed-totop">
+  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M4 9l6-6 6 6"/></svg>
+  Back to top
+</button>
+{{ end }}
+
+<script>
+(() => {
+  // Client-side email assembly: never present as plain text or mailto href in the
+  // server-rendered HTML. data-u/data-d are split parts, not a matchable address.
+  document.querySelectorAll('[data-email-u]').forEach((el) => {
+    const u = el.getAttribute('data-email-u');
+    const d = el.getAttribute('data-email-d');
+    if (!u || !d) return;
+    const addr = u + '@' + d;
+    const a = document.createElement('a');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+    el.replaceWith(a);
+  });
+
+  const home = document.querySelector('.page-body');
+  if (!home) return;
+
+  const links = Array.from(document.querySelectorAll('#nav-menu a[href^="/#"]'));
+  const secs = links.map((a) => document.getElementById(a.getAttribute('href').split('#')[1]));
+  const btn = document.getElementById('damiani-to-top');
+  if (btn) btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  let queued = false;
+  const sync = () => {
+    queued = false;
+    if (btn) btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.7);
+    let cur = -1;
+    secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= 140) cur = i; });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    links.forEach((a, i) => a.classList.toggle('active', i === cur));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+})();
+</script>

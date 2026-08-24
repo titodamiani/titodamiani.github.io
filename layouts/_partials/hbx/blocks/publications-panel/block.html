@@ -1,0 +1,81 @@
+{{/* Damiani: Publications panel — selected publications grouped by year,
+     with citation counts fetched live from OpenAlex by DOI at build time.
+     Falls back to each page's `citation_count` front matter (or an em dash)
+     if a page has no DOI yet, or if the OpenAlex request fails - a flaky
+     network call at build time must never break the site. */}}
+
+{{ $block := .wcBlock }}
+{{ $owner_name := "Tito Damiani" }}
+
+{{ $pubs := where site.RegularPages "Section" "publications" }}
+{{ $pubs = where $pubs "Params.featured" true }}
+{{ $pubs = sort $pubs "Date" "desc" }}
+
+{{/* Live citation counts, batched in a single OpenAlex request by DOI. */}}
+{{ $liveCounts := dict }}
+{{ $dois := slice }}
+{{ range $pubs }}{{ with .Params.doi }}{{ $dois = $dois | append . }}{{ end }}{{ end }}
+{{ if $dois }}
+  {{ $filter := delimit $dois "|" | urlquery }}
+  {{ $api := printf "https://api.openalex.org/works?filter=doi:%s&select=doi,cited_by_count" $filter }}
+  {{ $fetch := try (resources.GetRemote $api) }}
+  {{ if not $fetch.Err }}
+    {{ with $fetch.Value }}
+      {{ $parsed := try (.Content | transform.Unmarshal) }}
+      {{ if not $parsed.Err }}
+        {{ range $parsed.Value.results }}
+          {{ $doi := replaceRE `(?i)^https?://doi\.org/` "" .doi }}
+          {{ $liveCounts = merge $liveCounts (dict (lower $doi) .cited_by_count) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<div class="tlx-wrap">
+  <div class="seed-pub-titlerow">
+    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">{{ $block.content.title | default "Selected publications" }}</h2>
+    {{ with $block.content.more_url }}
+    <p class="seed-lede"><a href="{{ . }}" target="_blank" rel="noopener">See all publications &rarr;</a></p>
+    {{ end }}
+  </div>
+
+  <div class="seed-pub-panel">
+    <div class="seed-pub-head"><span class="seed-pub-head-label">Citations</span></div>
+    <div class="seed-pub-list">
+      {{ $years := slice }}
+      {{ range $pubs }}{{ $y := .Date.Format "2006" }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end }}
+      {{ range $years }}
+      {{ $year := . }}
+      {{ $group := where $pubs "Date.Year" (int $year) }}
+      <div class="seed-pub-group">
+        <div class="seed-pub-year">{{ $year }}</div>
+        <ol class="seed-pub-items">
+          {{ range $group }}
+          {{ $doi := .Params.doi }}
+          {{ $cites := "" }}
+          {{ if $doi }}
+            {{ $live := index $liveCounts (lower $doi) }}
+            {{ $cites = $live | default .Params.citation_count }}
+          {{ else }}
+            {{ $cites = .Params.citation_count }}
+          {{ end }}
+          <li class="seed-pub-item">
+            <div class="seed-pub-main">
+              <span class="seed-pub-title">{{ replaceRE `\*([^*]+)\*` "<em>$1</em>" .Title | safeHTML }}</span>
+              <span class="seed-pub-authors">
+                {{ range $i, $a := .Params.authors }}{{ if $i }} &middot; {{ end }}{{ if eq $a $owner_name }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}
+                {{ with .Params.publication }} &middot; <em class="seed-pub-venue">{{ . }}</em>{{ end }}
+                {{ if $doi }} &middot; <a class="seed-pub-doi" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">{{ $doi }}</a>{{ else if .Params.status }} &middot; <em class="seed-pub-note">{{ .Params.status }}</em>{{ end }}
+              </span>
+            </div>
+            <div class="seed-pub-cites" {{ if not $cites }}aria-hidden="true"{{ end }}>{{ if $cites }}{{ $cites }}{{ else }}&mdash;{{ end }}</div>
+          </li>
+          {{ end }}
+        </ol>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  <p class="seed-pub-updated">Last updated {{ now.Format "2 January 2006" }}</p>
+</div>

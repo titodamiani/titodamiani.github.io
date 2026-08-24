@@ -1,0 +1,41 @@
+# HugoBlox Theme Pack
+# https://docs.hugoblox.com
+
+hugoblox:
+  meta:
+    format: "hugoblox-theme@1"
+    name: "Damiani"
+    vendor: "custom"
+    version: "1.0.0"
+    license: "MIT"
+    description: "Botanical green ink on warm paper, clay accents"
+
+  type: "dual"
+
+  light:
+    colors:
+      primary: "#3f7d57" # Botanical green
+      secondary: "#a8632f" # Clay
+    surfaces:
+      background: "#fcfcfa" # Warm paper
+      foreground: "#1a201c"
+      header:
+        background: "#fcfcfa"
+        foreground: "#1a201c"
+      footer:
+        background: "#f4f4f1"
+        foreground: "#4d554f"
+
+  dark:
+    colors:
+      primary: "#6db188"
+      secondary: "#c78a58"
+    surfaces:
+      background: "#101613"
+      foreground: "#e7ece8"
+      header:
+        background: "#101613"
+        foreground: "#e7ece8"
+      footer:
+        background: "#0c110f"
+        foreground: "#96a29a"
