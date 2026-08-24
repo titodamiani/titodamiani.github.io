@@ -91,7 +91,7 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 
 /* reading type: serif prose, generous measure */
 .blox-markdown p, .article-style p, .prose p, .resume-biography .biography p {
-  font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.65;
+  font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.65;
 }
 .blox-markdown h2, .article-style h2 { margin-top: 2.2em; }
 
@@ -144,6 +144,13 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 .resume-biography .network-icon { margin-top: 1.75rem; }
 .network-icon { display: flex; gap: 1.15rem; justify-content: center; }
 .network-icon a { color: inherit; }
+/* The academicons Google Scholar glyph is portrait (384x512) but the theme's
+   icon partial always renders a square viewBox sized to the pack's height, so
+   the glyph ends up left-packed with ~7px of true blank space on its right -
+   right where the next icon (ORCID) sits, inflating that one gap. Pull it in
+   to match the visually even spacing of the other icons. The <li> (not the
+   inline <a> inside it) is the actual flex item, so that's what needs to move. */
+.network-icon li:has(> a[aria-label="academicons/google-scholar"]) { margin-right: -0.2rem; }
 
 /* links */
 a { color: var(--color-primary-600); text-underline-offset: 0.18em; text-decoration-thickness: from-font; }
@@ -160,7 +167,7 @@ a:hover { color: var(--color-primary-700); }
 .seed-pub-titlerow h2.text-3xl { margin-bottom: 0 !important; }
 
 /* subsection heading (e.g. "Projects" above the research cards) */
-.seed-subhead { font-family: var(--font-serif); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.012em; margin: 0 0 0.9rem; }
+.seed-subhead { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.012em; margin: 0 0 0.9rem; }
 .seed-subhead-spaced { margin-top: 2.5rem; }
 
 /* publications panel */
@@ -219,8 +226,16 @@ a:hover { color: var(--color-primary-700); }
 .seed-card-desc { font-family: var(--font-serif); font-size: 0.875rem; line-height: 1.4; color: color-mix(in oklab, var(--color-foreground) 68%, transparent); }
 
 /* footer */
-.page-footer { border-top: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent); margin-top: clamp(2.75rem, 4.5vw, 4.25rem); }
+.page-footer { border-top: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent); margin-top: clamp(1.5rem, 2.5vw, 2.5rem); }
 .page-footer footer { margin-top: 1.75rem !important; }
+/* Contact is always the last section on this one-page site, so its generic
+   .hbb-section bottom padding is dead space before the footer - tighten just
+   this section rather than the shared rule every section uses. */
+#contact { padding-bottom: clamp(1.75rem, 3vw, 3rem); }
+/* Copyright line reads bigger than the "Made with Hugo Blox" attribution
+   below it (was the other way round under Tailwind's defaults). */
+.seed-copyright-notice { font-size: 0.875rem; }
+.powered-by:has(a[data-hbx="poweredby_brand"]) { font-size: 0.75rem; }
 
 /* "supported by" funder logos, above the copyright line */
 .seed-supporters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; }

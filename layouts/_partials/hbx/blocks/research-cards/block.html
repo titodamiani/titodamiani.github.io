@@ -9,7 +9,11 @@
 <div class="tlx-wrap">
   <h2 class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">{{ $block.content.title | default "Research" }}</h2>
   {{ with $block.content.text }}
-  <div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-prose">{{ . | markdownify }}</div>
+  {{/* markdownify unwraps a single paragraph's <p> for inline use, which let this
+       text escape the site's paragraph-size rule (.prose p) and fall back to
+       Tailwind Typography's own prose-xl scale - wrap it explicitly so Research's
+       intro reads at the same size as every other section's body text. */}}
+  <div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-prose"><p>{{ . | markdownify }}</p></div>
   {{ end }}
 
   {{ with $block.content.items }}
