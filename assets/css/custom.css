@@ -91,7 +91,7 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 
 /* reading type: serif prose, generous measure */
 .blox-markdown p, .article-style p, .prose p, .resume-biography .biography p {
-  font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.65;
+  font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.65;
 }
 .blox-markdown h2, .article-style h2 { margin-top: 2.2em; }
 
@@ -114,12 +114,23 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 .blox-resume-biography { padding-block: clamp(2rem, 3.5vw, 3.5rem) clamp(2.25rem, 4vw, 4rem); }
 .blox-resume-biography + .hbb-section { padding-top: clamp(2.5rem, 4vw, 4rem); }
 .page-body > section { scroll-margin-top: var(--navbar-height); padding-top: clamp(2.05rem, 2.8vw, 2.3rem); }
+/* Bottom padding (the gap between a section's content and the divider that
+   follows it) kept separate from the shared .hbb-section padding-block above
+   so it can be tuned independently of the top gap, and so it can be matched
+   exactly by Contact's own split total below (its padding-bottom + the
+   footer's margin-top, since Contact is followed by the footer, not another
+   .page-body section). */
+.page-body > section { padding-bottom: clamp(2.75rem, 4.5vw, 4.5rem); }
 .page-body > section + section { border-top: 3px solid color-mix(in oklab, var(--color-foreground) 9%, transparent); }
 .page-body > section h2 { margin-top: 0; }
 .page-body > section h2.text-3xl { margin-bottom: 1.25rem !important; }
 #section-markdown { padding-top: clamp(1rem, 2vw, 1.75rem); }
 /* About text + experience timeline read as one unbroken section, no seam between them */
 #section-markdown + #section-resume-experience { border-top: none; padding-top: 0; }
+/* About's markdown block comes from the vendored widget, which caps prose at
+   Tailwind's max-w-prose (65ch) - narrower than every other section's 784px
+   .tlx-wrap column. Match it so About reads at the same width as the rest. */
+#section-markdown .max-w-prose { max-width: 784px; }
 
 /* small print in sans, tracked */
 .hbb-section .text-sm, .hbb-section .text-xs, time, .article-metadata { font-family: var(--font-sans); }
@@ -167,7 +178,7 @@ a:hover { color: var(--color-primary-700); }
 .seed-pub-titlerow h2.text-3xl { margin-bottom: 0 !important; }
 
 /* subsection heading (e.g. "Projects" above the research cards) */
-.seed-subhead { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.012em; margin: 0 0 0.9rem; }
+.seed-subhead { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.012em; margin: 0 0 0.9rem; }
 .seed-subhead-spaced { margin-top: 2.5rem; }
 
 /* publications panel */
@@ -226,12 +237,14 @@ a:hover { color: var(--color-primary-700); }
 .seed-card-desc { font-family: var(--font-serif); font-size: 0.875rem; line-height: 1.4; color: color-mix(in oklab, var(--color-foreground) 68%, transparent); }
 
 /* footer */
-.page-footer { border-top: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent); margin-top: clamp(1.5rem, 2.5vw, 2.5rem); }
+/* Same weight/color as the section-to-section dividers above (was 1px, read
+   thinner than the other three). */
+.page-footer { border-top: 3px solid color-mix(in oklab, var(--color-foreground) 9%, transparent); margin-top: clamp(1.25rem, 2vw, 2rem); }
 .page-footer footer { margin-top: 1.75rem !important; }
 /* Contact is always the last section on this one-page site, so its generic
    .hbb-section bottom padding is dead space before the footer - tighten just
    this section rather than the shared rule every section uses. */
-#contact { padding-bottom: clamp(1.75rem, 3vw, 3rem); }
+#contact { padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
 /* Copyright line reads bigger than the "Made with Hugo Blox" attribution
    below it (was the other way round under Tailwind's defaults). */
 .seed-copyright-notice { font-size: 0.875rem; }
