@@ -111,7 +111,7 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 
 /* vertical rhythm: hero breathes, body sections tighten up */
 .hbb-section { padding-block: clamp(3.25rem, 5.5vw, 5.5rem); }
-.blox-resume-biography { padding-block: clamp(2rem, 3.5vw, 3.5rem) clamp(3.5rem, 6vw, 6rem); }
+.blox-resume-biography { padding-block: clamp(2rem, 3.5vw, 3.5rem) clamp(2.25rem, 4vw, 4rem); }
 .blox-resume-biography + .hbb-section { padding-top: clamp(2.5rem, 4vw, 4rem); }
 .page-body > section { scroll-margin-top: var(--navbar-height); padding-top: clamp(2.05rem, 2.8vw, 2.3rem); }
 .page-body > section + section { border-top: 3px solid color-mix(in oklab, var(--color-foreground) 9%, transparent); }
@@ -221,6 +221,15 @@ a:hover { color: var(--color-primary-700); }
 /* footer */
 .page-footer { border-top: 1px solid color-mix(in oklab, var(--color-foreground) 10%, transparent); margin-top: clamp(2.75rem, 4.5vw, 4.25rem); }
 .page-footer footer { margin-top: 1.75rem !important; }
+
+/* "supported by" funder logos, above the copyright line */
+.seed-supporters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; margin: 0 auto 1.5rem; }
+.seed-supporters-label { min-width: 0; padding-right: 0; }
+.seed-supporters-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.seed-supporters-logo { display: flex; align-items: center; justify-content: center; padding: 0.4rem 0.75rem; border-radius: var(--hb-radius); background: #fff; }
+.seed-supporters-logo img { display: block; height: 1.75rem; width: auto; max-width: 6rem; object-fit: contain; }
+.seed-supporters-logo.is-square { padding: 0.3rem; }
+.seed-supporters-logo.is-square img { height: 2.75rem; }
 
 /* contact */
 .seed-contact { margin: 0.5rem 0 0; max-width: 40rem; }

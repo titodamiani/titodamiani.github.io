@@ -1,0 +1,9 @@
+- name: IOCB Prague
+  logo: iocb-logo.jpg
+- name: MSCA
+  logo: msca-logo.png
+  square: true
+- name: MSMT
+  logo: msmt-logo.png
+- name: GAČR
+  logo: gacr-logo.jpg

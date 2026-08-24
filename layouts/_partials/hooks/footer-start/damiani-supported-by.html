@@ -1,0 +1,19 @@
+{{/* Damiani: "Supported by" funder logos, above the copyright line. Data-driven
+     from data/supporters.yaml (name + logo filename under assets/media/). Each
+     logo sits on a white chip regardless of its own background/alpha - several
+     of the source files are flattened white-background lockups with dark text
+     that would be unreadable dropped directly onto this site's dark theme. */}}
+
+{{ with site.Data.supporters }}
+<div class="tlx-wrap seed-supporters">
+  <span class="seed-contact-lead seed-supporters-label">Supported by</span>
+  <div class="seed-supporters-logos">
+    {{ range . }}
+    {{ $logo := resources.Get (printf "media/%s" .logo) }}
+    {{ if $logo }}
+    <span class="seed-supporters-logo{{ if .square }} is-square{{ end }}"><img src="{{ $logo.RelPermalink }}" alt="{{ .name }}" loading="lazy"></span>
+    {{ end }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}
