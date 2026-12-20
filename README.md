@@ -1,6 +1,6 @@
 # titodamiani.github.io
 
-Source for [Tito Damiani's](https://titodamiani.github.io/) personal academic website.
+Source for [Tito Damiani's](https://titodamiani.com/) personal academic website.
 
 ## Stack
 
