@@ -23,7 +23,8 @@ is a project-level override on top of that theme:
 
 Install Hugo extended at the version in `hugoblox.yaml` and Node 22 or newer. Hugo runs the
 Tailwind CLI under Node's `--permission` flag, which Node 20 does not have. Install the Tailwind
-CLI with `pnpm install` (or `npm install`). Then run:
+CLI with `npm ci`. Use npm, not pnpm: Hugo needs `node_modules/.bin/tailwindcss` to be a link
+to the JS file, and pnpm writes a shell wrapper there. Then run:
 
 ```bash
 hugo server

@@ -2,7 +2,6 @@
   "name": "titodamiani-site",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "pnpm@10.14.0",
   "description": "Tito Damiani's academic website (Hugo Blox, Tailwind CSS v4)",
   "scripts": {
     "dev": "hugo server --disableFastRender",
