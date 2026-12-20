@@ -21,8 +21,9 @@ is a project-level override on top of that theme:
 
 ## Local development
 
-Install Hugo extended at the version in `hugoblox.yaml`, and the Tailwind CLI with `pnpm install`
-(or `npm install`). Then run:
+Install Hugo extended at the version in `hugoblox.yaml` and Node 22 or newer. Hugo runs the
+Tailwind CLI under Node's `--permission` flag, which Node 20 does not have. Install the Tailwind
+CLI with `pnpm install` (or `npm install`). Then run:
 
 ```bash
 hugo server

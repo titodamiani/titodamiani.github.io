@@ -92,9 +92,10 @@
                 {{- end -}}
               </span>
               <span class="seed-pub-venue-line">
+                {{- $sep := cond (isset .Params "publication") "; " "" -}}
                 {{- with .Params.publication }}<em class="seed-pub-venue">{{ . }}</em>{{ end -}}
-                {{- if $doi }}; <a class="seed-pub-doi" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">{{ $doi }}</a>
-                {{- else if .Params.status }}{{ $status := .Params.status }}; {{ with .Params.status_url }}<a class="seed-pub-doi" href="{{ . }}" target="_blank" rel="noopener">{{ $status }}</a>{{ else }}{{ $status }}{{ end }}{{ end -}}
+                {{- if $doi }}{{ $sep }}<a class="seed-pub-doi" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">{{ $doi }}</a>
+                {{- else if .Params.status }}{{ $status := .Params.status }}{{ $sep }}{{ with .Params.status_url }}<a class="seed-pub-doi" href="{{ . }}" target="_blank" rel="noopener">{{ $status }}</a>{{ else }}{{ $status }}{{ end }}{{ end -}}
               </span>
             </div>
             <div class="seed-pub-cites" {{ if not $cites }}aria-hidden="true"{{ end }}>{{ if $cites }}{{ $cites }}{{ else }}&mdash;{{ end }}</div>
