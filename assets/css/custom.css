@@ -105,7 +105,7 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 /* taller band - needs the theme's own #id.class specificity to win over `py-3` */
 #site-header.header { padding-block: 1rem; }
 .navbar-brand { display: none; }
-.navbar-nav .nav-link { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.06em; padding-block: 0.35rem; }
+.navbar-nav .nav-link { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; line-height: 1.2; padding-block: 0.35rem; }
 .navbar-nav .nav-link.active { color: var(--color-primary-600); }
 .dark .navbar-nav .nav-link.active { color: var(--color-primary-400); }
 
@@ -149,7 +149,7 @@ h2 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem); line-height: 1.16; font
 .resume-biography > h3 a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-primary-500) 55%, transparent); }
 .resume-biography .prose {
   max-width: 46ch; text-align: center; font-family: var(--font-serif);
-  font-size: 1.125rem; line-height: 1.5; color: color-mix(in oklab, var(--color-foreground) 82%, transparent);
+  font-size: 1.3125rem; line-height: 1.45; color: color-mix(in oklab, var(--color-foreground) 82%, transparent);
 }
 .resume-biography .avatar { padding: 0; box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-foreground) 14%, transparent); }
 .resume-biography .network-icon { margin-top: 1.75rem; }
@@ -205,6 +205,7 @@ a:hover { color: var(--color-primary-700); }
 .seed-pub-title { display: block; font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.4; font-weight: 600; color: var(--color-foreground); margin-bottom: 0.3rem; }
 .seed-pub-doi { font-variant-numeric: tabular-nums; word-break: break-all; }
 .seed-pub-authors { display: block; font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1.5; color: color-mix(in oklab, var(--color-foreground) 58%, transparent); }
+.seed-pub-venue-line { display: block; font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1.5; margin-top: 0.1rem; color: color-mix(in oklab, var(--color-foreground) 58%, transparent); }
 .seed-pub-authors strong { font-weight: 600; color: color-mix(in oklab, var(--color-foreground) 85%, transparent); }
 .seed-pub-venue { font-style: italic; }
 .seed-pub-note { font-style: italic; }
@@ -220,7 +221,7 @@ a:hover { color: var(--color-primary-700); }
 .seed-cards::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--color-foreground) 20%, transparent); border-radius: 3px; }
 .seed-cards::-webkit-scrollbar-track { background: transparent; }
 .seed-card {
-  flex: 0 0 17.5rem; scroll-snap-align: start; display: flex; flex-direction: row; align-items: stretch; overflow: hidden;
+  flex: 1 0 10.75rem; scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; overflow: hidden;
   border-radius: var(--hb-radius); color: inherit; border: 1px solid color-mix(in oklab, var(--color-foreground) 8%, transparent);
   background: color-mix(in oklab, var(--color-primary-900) 4%, var(--color-background));
   text-decoration: none; transition: border-color .15s, background .15s, transform .15s;
@@ -228,13 +229,13 @@ a:hover { color: var(--color-primary-700); }
 .seed-card:hover { color: inherit; transform: translateY(-2px); border-color: color-mix(in oklab, var(--color-primary-500) 45%, transparent); background: color-mix(in oklab, var(--color-primary-900) 7%, var(--color-background)); }
 .dark .seed-card { background: color-mix(in oklab, var(--color-primary-100) 5%, var(--color-background)); }
 .dark .seed-card:hover { background: color-mix(in oklab, var(--color-primary-100) 9%, var(--color-background)); }
-.seed-card-rail { flex: 0 0 6.75rem; display: flex; align-items: center; justify-content: center; padding: 0.8rem 0.7rem; background: #fff; }
+.seed-card-rail { flex: 0 0 5.25rem; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; background: #fff; }
 .seed-card-rail-dbgi { background: #174a00; }
-.seed-card-rail img { display: block; max-width: 5.1rem; max-height: 2.3rem; object-fit: contain; }
-.seed-card-rail img.seed-card-logo-sq { max-width: 4.4rem; max-height: 4.4rem; }
-.seed-card-body { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; padding: 0.7rem 1.15rem; }
+.seed-card-rail img { display: block; max-width: 100%; max-height: 2.9rem; object-fit: contain; }
+.seed-card-rail img.seed-card-logo-sq { max-height: 4.4rem; }
+.seed-card-body { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; padding: 0.7rem 0.85rem 0.8rem; }
 .seed-card-name { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; line-height: 1.3; }
-.seed-card-desc { font-family: var(--font-serif); font-size: 0.875rem; line-height: 1.4; color: color-mix(in oklab, var(--color-foreground) 68%, transparent); }
+.seed-card-desc { font-family: var(--font-serif); font-size: 0.8125rem; line-height: 1.4; color: color-mix(in oklab, var(--color-foreground) 68%, transparent); }
 
 /* footer */
 /* Same weight/color as the section-to-section dividers above (was 1px, read
@@ -267,8 +268,8 @@ a:hover { color: var(--color-primary-700); }
 .seed-contact { margin: 0.5rem 0 0; max-width: 40rem; }
 .seed-contact p { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.7; margin: 0 0 0.6rem; }
 .seed-contact-lead {
-  display: inline-block; min-width: 6.25rem; padding-right: 0.75rem; font-family: var(--font-sans); font-size: 0.75rem;
-  font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: color-mix(in oklab, var(--color-foreground) 42%, transparent);
+  display: inline-block; min-width: 6.25rem; padding-right: 0.75rem; font-family: var(--font-sans); font-size: 0.875rem;
+  font-weight: 600; color: color-mix(in oklab, var(--color-foreground) 42%, transparent);
 }
 .seed-contact-social { display: flex; align-items: center; gap: 0; margin-top: 1.1rem !important; }
 .seed-contact .network-icon { justify-content: flex-start; gap: 1.1rem; margin: 0; }

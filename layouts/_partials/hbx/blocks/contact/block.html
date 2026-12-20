@@ -1,9 +1,8 @@
-{{/* Damiani: Contact — address/socials pulled from the author profile;
+{{/* Damiani: Contact. Socials come from the author profile;
      email is rendered via a placeholder element with split data-* attributes,
      assembled into a real mailto: link client-side (see hooks/body-end) so
      it's never present as plain text or an href in the static HTML. */}}
 
-{{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $author := $block.content.username | default "me" }}
 {{ $profile := partial "functions/get_author_profile" $author }}
@@ -17,9 +16,6 @@
   <div class="seed-contact">
     {{ with $block.content.email_user }}
     <p><span class="seed-contact-lead">Email</span><span data-email-u="{{ . }}" data-email-d="{{ $block.content.email_domain }}"></span></p>
-    {{ end }}
-    {{ with $block.content.address }}
-    <p><span class="seed-contact-lead">Address</span>{{ . | $page.RenderString }}</p>
     {{ end }}
 
     {{ if $profile.links }}

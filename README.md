@@ -4,32 +4,36 @@ Source for [Tito Damiani's](https://titodamiani.com/) personal academic website.
 
 ## Stack
 
-Built with [Hugo](https://gohugo.io/) and the [Hugo Blox](https://hugoblox.com/) `blox-tailwind`
-theme, vendored under `_vendor/`. The design (fonts, colors, layout, custom sections) is a
-project-level override on top of that theme:
+The site uses [Hugo](https://gohugo.io/) and the [Hugo Blox](https://hugoblox.com/) `blox-tailwind`
+theme. The theme is vendored under `_vendor/`. The design (fonts, colors, layout, custom sections)
+is a project-level override on top of that theme:
 
-- `assets/css/custom.css` — self-hosted fonts and all bespoke styling.
-- `layouts/_partials/hbx/blocks/` — custom block partials (bio, experience timeline, research
+- `assets/css/custom.css`: self-hosted fonts and all custom styling.
+- `layouts/_partials/hbx/blocks/`: custom block partials (bio, experience timeline, research
   cards, publications, contact) that render the page.
-- `data/authors/me.yaml` — bio, links, and the experience/education timeline.
-- `data/themes/damiani.yaml` — color palette.
-- `content/_index.md` — assembles the homepage from the blocks above.
-- `content/publications/` — one Markdown file per publication (title, authors, DOI, etc.), read by
-  the publications block, which also fetches live citation counts from the OpenAlex API at build
-  time.
+- `data/authors/me.yaml`: bio, links, and the experience/education timeline.
+- `data/supporters.yaml`: funder logos in the footer.
+- `data/themes/damiani.yaml`: color palette.
+- `content/_index.md`: the homepage, assembled from the blocks above.
+- `content/publications/`: one Markdown file per publication (title, authors, DOI, etc.). The
+  publications block reads these files. At build time it also gets citation counts from the
+  OpenAlex API.
 
 ## Local development
+
+Install Hugo extended at the version in `hugoblox.yaml`, and the Tailwind CLI with `pnpm install`
+(or `npm install`). Then run:
 
 ```bash
 hugo server
 ```
 
-Then open `http://localhost:1313/`.
+Open `http://localhost:1313/`.
 
 ## Deployment
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the site with Hugo and
-publishes it to GitHub Pages.
+A push to `main` starts `.github/workflows/deploy.yml`. It builds the site with the Hugo version
+in `hugoblox.yaml` and publishes it to GitHub Pages.
 
 ## License
 

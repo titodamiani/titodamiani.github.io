@@ -11,7 +11,7 @@ design:
 sections:
   - block: resume-biography
     content:
-      # Choose a user profile to display (a folder name within `content/authors/`)
+      # Author profile in data/authors/ (me.yaml)
       username: me
       text: ''
       headings:
@@ -19,7 +19,6 @@ sections:
         education: ''
         interests: ''
     design:
-      # Use the new Gradient Mesh which automatically adapts to the selected theme colors
       background:
         gradient_mesh:
           enable: true
@@ -66,11 +65,11 @@ sections:
           logo: dbgi-logo.png
           logo_bg: dark
           square: true
-          description: An open science effort to sample, measure, and digitise the chemistry of living botanical garden collections.
+          description: Open science effort to sample, measure, and digitise the chemistry of botanical garden collections.
         - name: MassQL
           url: https://mwang87.github.io/MassQueryLanguage_Documentation/
           logo: massql-logo.png
-          description: A human-readable query language for finding patterns in mass spectrometry data.
+          description: Human-readable query language for finding mass spectrometry data patterns.
         - name: mzmine
           url: https://mzmine.github.io/mzmine_documentation/index.html
           logo: mzmine-logo.png
@@ -94,5 +93,4 @@ sections:
       username: me
       email_user: tito.damiani
       email_domain: uochb.cas.cz
-      address: "[IOCB Prague](https://www.uochb.cz/en), Flemingovo náměstí 542/2, Prague"
 ---

@@ -1,4 +1,4 @@
-{{/* Damiani: Publications panel — selected publications grouped by year,
+{{/* Damiani: Publications panel. Selected publications grouped by year,
      with citation counts fetched live from OpenAlex by DOI at build time.
      Falls back to each page's `citation_count` front matter (or an em dash)
      if a page has no DOI yet, or if the OpenAlex request fails - a flaky
@@ -78,9 +78,23 @@
             <div class="seed-pub-main">
               <span class="seed-pub-title">{{ replaceRE `\*([^*]+)\*` "<em>$1</em>" .Title | safeHTML }}</span>
               <span class="seed-pub-authors">
-                {{ range $i, $a := .Params.authors }}{{ if $i }} &middot; {{ end }}{{ if eq $a $owner_name }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}
-                {{ with .Params.publication }} &middot; <em class="seed-pub-venue">{{ . }}</em>{{ end }}
-                {{ if $doi }} &middot; <a class="seed-pub-doi" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">{{ $doi }}</a>{{ else if .Params.status }} &middot; <em class="seed-pub-note">{{ .Params.status }}</em>{{ end }}
+                {{- range $i, $a := .Params.authors -}}
+                {{- $short := $a -}}
+                {{- if not (or (findRE `\d` $a) (hasPrefix $a "The ")) -}}
+                  {{- $parts := split $a " " -}}
+                  {{- $family := index $parts (sub (len $parts) 1) -}}
+                  {{- $initials := slice -}}
+                  {{- range first (sub (len $parts) 1) $parts }}{{ $initials = $initials | append (printf "%s." (substr . 0 1)) }}{{ end -}}
+                  {{- $short = printf "%s %s" $family (delimit $initials "") -}}
+                {{- end -}}
+                {{- if $i }}, {{ end -}}
+                {{- if eq $a $owner_name }}<strong>{{ $short }}</strong>{{ else }}{{ $short }}{{ end -}}
+                {{- end -}}
+              </span>
+              <span class="seed-pub-venue-line">
+                {{- with .Params.publication }}<em class="seed-pub-venue">{{ . }}</em>{{ end -}}
+                {{- if $doi }}; <a class="seed-pub-doi" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">{{ $doi }}</a>
+                {{- else if .Params.status }}{{ $status := .Params.status }}; {{ with .Params.status_url }}<a class="seed-pub-doi" href="{{ . }}" target="_blank" rel="noopener">{{ $status }}</a>{{ else }}{{ $status }}{{ end }}{{ end -}}
               </span>
             </div>
             <div class="seed-pub-cites" {{ if not $cites }}aria-hidden="true"{{ end }}>{{ if $cites }}{{ $cites }}{{ else }}&mdash;{{ end }}</div>

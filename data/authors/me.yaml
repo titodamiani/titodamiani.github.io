@@ -10,7 +10,6 @@ name:
   pronouns: ''
 postnominals:
   - PhD
-  - MIEEE
 status:
   icon: ""
 role: Senior Scientist
@@ -28,7 +27,7 @@ links:
   - icon: brands/github
     url: https://github.com/titodamiani
   - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=titodamiani
+    url: https://scholar.google.com/citations?user=TVWuORkAAAAJ
   - icon: academicons/orcid
     url: https://orcid.org/0000-0002-4616-900X
 

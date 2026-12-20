@@ -37,19 +37,27 @@ outputs:
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
-  quality: 90
   anchor: smart
-  hint: picture
+  jpeg:
+    quality: 90
+  webp:
+    quality: 90
+    hint: picture
 timeout: 600000
 taxonomies:
   author: authors
   tag: tags
   publication_type: publication_types
+# The site is one page. No list pages for authors, tags or publication types.
+disableKinds: ['taxonomy', 'term']
 markup:
   _merge: deep
   highlight:
     lineNos: false
 security:
   _merge: deep
+  exec:
+    # Hugo 0.167 does not allow tailwindcss by default. The site CSS is built with it.
+    allow: ['^((dart-)?sass|go|git|node|postcss|tailwindcss)$']
 sitemap:
   _merge: deep

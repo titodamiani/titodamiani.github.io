@@ -4,7 +4,7 @@ authors:
   - Tito Damiani
   - 7 co-authors
   - Tomáš Pluskal
-date: "2025-06-01"
+date: "2025-03-01"
 publication_types: ["article-journal"]
 publication: "The Plant Journal"
 doi: "10.1111/tpj.70086"

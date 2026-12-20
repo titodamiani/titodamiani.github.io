@@ -1,5 +1,5 @@
 ---
-title: "A Universal Language for Finding Mass Spectrometry Data Patterns"
+title: "A universal language for finding mass spectrometry data patterns"
 authors:
   - Tito Damiani
   - 72 co-authors
